@@ -1,0 +1,102 @@
+/* What the page about the techniques adds to style.css; its figures are not the walls of the gallery */
+figure:nth-child(n) { display: block; min-height: 0; padding: 0; background: none; color: inherit; }
+figcaption { justify-self: auto; margin-top: .7em; font-size: .86em; line-height: 1.4; text-wrap: pretty; }
+h3 { margin: 0; font-weight: 500; }
+.formula { font-weight: 300; letter-spacing: -.02em; }
+.formula i { font-style: italic; padding-right: .03em; }
+
+.overview { width: calc(100% - 2 * var(--side)); margin: 0 var(--side) clamp(40px, 6vw, 90px); border-collapse: collapse; text-align: left; }
+.overview thead th { padding-bottom: 10px; font-weight: 400; font-size: .86em; }
+.overview tbody :is(th, td) { padding: .55em 1.2em .55em 0; border-top: 1px solid; vertical-align: baseline; }
+.overview tbody tr:last-child > * { border-bottom: 1px solid; }
+.overview tbody th { font-weight: 500; font-size: 1.35em; line-height: 1.15; }
+.overview .formula { font-size: 1.35em; }
+
+.opening { padding: clamp(56px, 8vw, 130px) var(--side) clamp(36px, 4vw, 64px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px 6vw; align-items: end; }
+.opening h2 { font-size: clamp(min(44px, 13vw), 7.4vw, 128px); line-height: .95; letter-spacing: -.035em; }
+
+.chapter::before { content: ""; display: block; margin: 0 var(--side); border-top: 6px solid; }
+
+/* A picture enters by its condition, white on ink */
+.condition { padding: clamp(28px, 4vw, 64px) var(--side); display: grid; grid-template-columns: 1fr minmax(0, 24vw); grid-template-rows: auto 1fr; gap: 16px 5vw; background: var(--ink); color: var(--paper); }
+.condition h3 { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; }
+.condition .formula { grid-column: 1; align-self: end; margin: 0; font-size: clamp(42px, 7.6vw, 140px); line-height: 1; }
+.condition a { grid-area: 1 / 2 / 3 / 3; cursor: zoom-in; }
+.condition img { display: block; width: 100%; height: auto; }
+#how-neighbours .formula { font-size: clamp(28px, 5vw, 92px); line-height: 1.1; }
+
+/* The text keeps to one measure, the figures take the whole width */
+.story { padding: clamp(36px, 5vw, 80px) var(--side) clamp(24px, 3vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36em); gap: 1.1em 6vw; }
+.story > * { grid-column: 2; }
+.story > p { margin: 0; }
+.story > .row, .story > .walk, .story > .play { grid-column: 1 / -1; margin-block: 14px 22px; }
+.row { display: grid; gap: 24px clamp(14px, 2vw, 32px); }
+.row img, .walk img { display: block; width: 100%; height: auto; }
+.of-2 { grid-template-columns: repeat(2, 1fr); }
+.of-3, .of-6 { grid-template-columns: repeat(3, 1fr); }
+.of-4 { grid-template-columns: repeat(4, 1fr); }
+.of-1 > figure { width: min(100%, 84vh * var(--shape)); justify-self: end; }
+.beside { grid-template-columns: minmax(0, 1fr) minmax(0, 36em); gap: 24px 6vw; }
+
+.walk { width: min(100%, 1100px, 76vh * var(--shape)); justify-self: end; }
+.range { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin-top: 12px; }
+.range[hidden], .panel[hidden], .walk output[hidden], .play figcaption[hidden] { display: none; }
+.walk output:not([hidden]) { display: block; font-size: 1.35em; font-weight: 300; font-variant-numeric: tabular-nums; }
+input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; color: inherit; cursor: grab; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--red); }
+input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--red); }
+input[type=range]:active { cursor: grabbing; }
+input[type=range]:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* What a visitor can move: the drawing, its controls under it */
+.play { width: min(100%, 1100px, 76vh * var(--shape)); justify-self: end; }
+.stage > :is(svg, canvas) { display: block; width: 100%; height: auto; aspect-ratio: var(--shape); }
+.stage canvas { cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage canvas:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.stage img { display: block; width: 100%; height: auto; }
+.handle { cursor: ns-resize; outline: none; touch-action: none; }
+.handle:hover circle:last-child, .handle:focus-visible circle:last-child { stroke: var(--ink); stroke-width: .09; }
+.panel { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center; margin-top: 12px; }
+.panel button { min-height: 44px; padding: 0 18px; border: 2px solid; background: none; color: inherit; font: inherit; cursor: pointer; }
+.panel button:hover { background: var(--ink); color: var(--paper); }
+.panel button:focus-visible, .check input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.panel button[name=go] { min-width: 8.5em; }
+.check { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+.amount { flex: 1 1 15em; font-variant-numeric: tabular-nums; }
+.says { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 2px 28px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.key::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .5em; background: var(--colour); vertical-align: -.08em; }
+
+pre { margin: 0; padding: 18px 20px; overflow-x: auto; background: var(--ink); color: var(--paper); font: 400 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+pre code { font-size: 1em; }
+summary { padding: 8px 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+summary:hover { text-decoration-thickness: 2px; }
+summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+details p { padding: 4px 0 8px 1.2em; border-left: 3px solid var(--red); font-size: .9em; }
+
+dl { margin: 0 var(--side) clamp(64px, 8vw, 130px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36em); }
+dt, dd { margin: 0; padding: .7em 0; border-top: 1px solid; }
+dt { padding-right: 6vw; font-weight: 500; }
+
+@media (max-width: 860px) {
+  .opening, .condition, .story, .beside, dl { grid-template-columns: minmax(0, 1fr); }
+  .story > * { grid-column: 1; }
+  .condition { grid-template-rows: none; }
+  .condition a { grid-area: auto; }
+  .of-4 { grid-template-columns: repeat(2, 1fr); }
+  .of-3, .of-6 { grid-template-columns: repeat(2, 1fr); }
+  .of-1 > figure, .walk, .play { justify-self: stretch; }
+  dt { padding-bottom: 0; }
+  dd { padding-top: .2em; border: 0; }
+  .overview thead { display: none; }
+  .overview :is(tbody, tr, th, td) { display: block; }
+  .overview tbody :is(th, td) { padding: .15em 0; }
+  .overview tbody td { border: 0; }
+  .overview tbody th { padding-top: .6em; }
+  .overview tbody td:last-child { padding-bottom: .8em; }
+  .overview tbody tr:last-child > :not(:last-child) { border-bottom: 0; }
+  .range { grid-template-columns: 1fr auto; gap: 0 18px; }
+  .range input { grid-area: 1 / 1 / 2 / 3; }
+}

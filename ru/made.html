@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как сделаны эти картины</title>
+<meta name="description" content="Попросите генератор изображений нарисовать парадокс в духе Эшера: стиль получится легко, а построение легко сломается. Поэтому эти пять картин начинались с построения: парадокс записали как условие, а языковая модель Claude написала код, который строит по нему картину. Генератор изображений нарисовал только старика в лодке и раскрытую ладонь, причём ладонь код подогнал под точный контур.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rshmyrev.github.io/escher-worlds/ru/made.html">
+<meta property="og:title" content="Как сделаны эти картины">
+<meta property="og:description" content="Попросите генератор изображений нарисовать парадокс в духе Эшера: стиль получится легко, а построение легко сломается. Поэтому эти пять картин начинались с построения: парадокс записали как условие, а языковая модель Claude написала код, который строит по нему картину. Генератор изображений нарисовал только старика в лодке и раскрытую ладонь, причём ладонь код подогнал под точный контур.">
+<meta property="og:image" content="https://rshmyrev.github.io/escher-worlds/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://rshmyrev.github.io/escher-worlds/made.html">
+<link rel="alternate" hreflang="es" href="https://rshmyrev.github.io/escher-worlds/es/made.html">
+<link rel="alternate" hreflang="de" href="https://rshmyrev.github.io/escher-worlds/de/made.html">
+<link rel="alternate" hreflang="fr" href="https://rshmyrev.github.io/escher-worlds/fr/made.html">
+<link rel="alternate" hreflang="ru" href="https://rshmyrev.github.io/escher-worlds/ru/made.html">
+<link rel="alternate" hreflang="x-default" href="https://rshmyrev.github.io/escher-worlds/made.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../made.css">
+</head>
+<body>
+
+<header>
+<nav class="language"><a href="../made.html" lang="en" hreflang="en">English</a><a href="../es/made.html" lang="es" hreflang="es">Español</a><a href="../de/made.html" lang="de" hreflang="de">Deutsch</a><a href="../fr/made.html" lang="fr" hreflang="fr">Français</a><b lang="ru" aria-current="page">Русский</b></nav>
+<a class="back" href="./">К картинам</a>
+<h1>Как сделаны эти картины</h1>
+<div class="about">
+<p>Попросите генератор изображений нарисовать парадокс в духе Эшера: стиль получится легко, а построение легко сломается. Поэтому эти пять картин начинались с построения: парадокс записали как условие, а языковая модель Claude написала код, который строит по нему картину. Генератор изображений нарисовал только старика в лодке и раскрытую ладонь, причём ладонь код подогнал под точный контур.</p>
+</div>
+</header>
+
+<main>
+<table class="overview">
+<thead><tr><th scope="col">Картина</th><th scope="col">Формула</th><th scope="col">Кто рисовал</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#how-bite" lang="en">Got a Bite</a></th><td><span class="formula"><i>f</i>(<i>p</i>) = <i>f</i>(−<i>p</i>)</span><br>пол-оборота ничего не меняет</td><td>код; рыбака нарисовала Nano Banana 3</td></tr>
+<tr><th scope="row"><a href="#how-yarn" lang="en">Smokewick</a></th><td><span class="formula"><i>t</i> = 0 … 1</span><br>одно число превращает петлю в дом</td><td>только код</td></tr>
+<tr><th scope="row"><a href="#how-give" lang="en">Vice Versa</a></th><td><span class="formula"><i>h</i>(<i>x</i>) + <i>h</i>(−<i>x</i>) = 1</span><br>пол-оборота даёт негатив</td><td>код; ладонь нарисовала Nano Banana 3</td></tr>
+<tr><th scope="row"><a href="#how-border" lang="en">The Border</a></th><td><span class="formula"><i>P</i>(360°, <i>v</i>, <i>n</i>) = <i>P</i>(0°, −<i>v</i>, −<i>n</i>)</span><br>через полный круг верх становится низом</td><td>Blender и программа-гравёр</td></tr>
+<tr><th scope="row"><a href="#how-neighbours" lang="en">The Neighbours Upstairs</a></th><td><span class="formula">(<i>x</i>, <i>y</i>, <i>z</i>) ≈ (<i>x</i> + 12, <i>y</i> + 12, <i>z</i> + 12)</span><br>сдвиг, которого не видит камера</td><td>Blender и программа-гравёр</td></tr>
+</tbody>
+</table>
+
+<section id="half-turn" class="chapter">
+<div class="opening"><h2>Пол-оборота</h2><p>Две картины держатся на повороте на 180°. И только в этих двух участвовал генератор изображений Nano Banana 3.</p></div>
+
+<article id="how-bite">
+<div class="condition">
+<h3 lang="en">Got a Bite</h3>
+<p class="formula"><i>f</i>(<i>p</i>)&nbsp;=&nbsp;<i>f</i>(−<i>p</i>)</p>
+<a href="../pictures/large/bite.jpg"><img src="../pictures/small/bite.jpg" width="1200" height="1488" loading="lazy" alt="Гравюра: рыбак в лодке, а по другую сторону воды, вверх ногами, такой же рыбак"></a>
+</div>
+<div class="story">
+<p>У двух рыбаков одна леска на двоих. Переверните лист вверх ногами, и рисунок не изменится: тон в точке <i>p</i>, если отсчитывать от центра листа, равен тону в точке −<i>p</i>.</p>
+<div class="row of-1">
+<figure style="--shape: 1.830"><img src="../made/bite-drawn.jpg" width="1400" height="765" loading="lazy" alt="">
+<figcaption>Всё, что генератор нарисовал для этой картины. То, что должно быть точным, в запрос не вошло.</figcaption></figure>
+</div>
+<details><summary>Запрос целиком</summary><p lang="en">Now a different picture in exactly the same engraving style (fine black ink lines, hatching, white paper tone in the light parts), on the same flat bright green background, landscape 4:3. One old fisherman sits in a small wooden rowing boat, seen exactly from the side at the height of the water, the boat perfectly horizontal, facing right. He wears a wide-brimmed hat, a thick knitted sweater and rubber boots, leans forward a little and looks attentively down in front of the boat. With both hands he holds a long thin wooden fishing rod that points to the right and a little upwards, far beyond the bow. The rod has no line and no float. The whole boat is visible with its full hull and keel, oars laid inside, a wicker basket beside him. No water, no reflection, no shadow, no text: only the man, the boat and the rod on flat green. Leave a green margin on all sides; the rod must not touch the edge.</p></details>
+<div class="row beside">
+<figure style="--shape: 0.806"><img src="../made/bite-turn.jpg" width="1400" height="1736" loading="lazy" alt="">
+<figcaption>Красным показаны леска и её опорные точки, синим — центр.</figcaption></figure>
+<div>
+<p>Вода, небо, рыбы, конец удочки и леска посчитаны по формулам. Под водой леска нарисована кривой Безье, и при повороте листа её четыре опорные точки меняются местами. Поэтому при повороте она переходит сама в себя и обязана пройти через центр.</p>
+<p>Можно просто скопировать верхнюю половину, повернуть и приставить снизу. Симметрия будет точной, но на стыке останется шов. Линии воды слегка дрожат: код плавно отклоняет их то вверх, то вниз по случайному узору. Средняя линия идёт вдоль самого стыка. Верхняя половина отклоняет её по-своему, повёрнутая — по-своему, и линия местами двоится, а местами пропадает. Чтобы половины сошлись, дрожь сделана согласованной: если в одной точке линия сдвинута вверх, то в противоположной, через центр листа, она сдвинута вниз ровно на столько же.</p>
+</div>
+</div>
+<div class="row of-2">
+<figure style="--shape: 3.125"><img src="../made/seam-broken.jpg" width="1000" height="320" loading="lazy" alt="">
+<figcaption>Дрожь случайная: средняя линия двоится и пропадает</figcaption></figure>
+<figure style="--shape: 3.125"><img src="../made/seam-whole.jpg" width="1000" height="320" loading="lazy" alt="">
+<figcaption>Дрожь согласованная: линия сходится сама с собой</figcaption></figure>
+</div>
+<details class="code"><summary>Код поворота и согласованной дрожи</summary><pre><code>half = lambda a: a[::-1, ::-1]                  # half a turn
+odd  = lambda noise: (noise - half(noise)) / 2  # up here, down by as much there
+
+whole = np.concatenate([upper, half(upper)])</code></pre></details>
+<p>В конце скрипт поворачивает готовую картину на 180° и сравнивает с исходной: совпадают все пиксели.</p>
+</div>
+</article>
+
+<article id="how-give">
+<div class="condition">
+<h3 lang="en">Vice Versa</h3>
+<p class="formula"><i>h</i>(<i>x</i>)&nbsp;+&nbsp;<i>h</i>(−<i>x</i>)&nbsp;=&nbsp;1</p>
+<a href="../pictures/large/give.jpg"><img src="../pictures/small/give.jpg" width="1200" height="1363" loading="lazy" alt="Гравюра: светлые ладони слева и тёмные справа, пальцы одних вложены между пальцами других"></a>
+</div>
+<div class="story">
+<p>Граница у рук общая, поэтому форму пальца нельзя выбрать какую угодно. Где светлый палец тоньше, там его тёмный сосед толще. Но тёмная рука — это повёрнутая светлая, и рядом с кончиком светлого пальца лежит основание тёмного. Значит, насколько палец сужается к кончику, настолько же он должен расширяться к основанию. Об этом и говорит формула: <i>h</i> — половина ширины пальца, <i>x</i> — место вдоль него с нулём посередине, а 1 — расстояние между осями соседних пальцев, светлого и тёмного.</p>
+<p>Подошёл бы и палец с прямыми боками, который сужается равномерно: его покажет кнопка «Прямые бока» под следующим рисунком. Но он похож на клин. Поэтому на картине бока слегка волнистые, и палец сужается в два приёма и больше похож на живой, с суставами.</p>
+<details class="code"><summary>Ширина пальца в коде</summary><pre><code>h(x) = 0.5 - 0.062 * x           # thins evenly
+           - 0.030 * sin(2.3 * x)  # the wave</code></pre></details>
+<figure class="play" data-play="fingers" style="--shape: 1.235" data-met="Руки сходятся: ни щелей, ни нахлёстов" data-gap="это место не досталось ни одной руке" data-overlap="это место заняли обе руки">
+<div class="stage"><figure style="--shape: 1.231"><img src="../made/give-line.jpg" width="1600" height="1300" loading="lazy" alt="">
+<figcaption>Одна линия рисует пальцы обеих рук. Синяя точка показывает центр поворота.</figcaption></figure></div>
+<div class="panel" hidden>
+<label class="check"><input type="checkbox" name="keep" autocomplete="off" checked> Сдвигать парную точку в ответ</label>
+<button type="button" name="reset">Как на картине</button>
+<button type="button" name="straight">Прямые бока</button>
+<output class="says" aria-live="off"></output>
+</div>
+<figcaption hidden>Потяните красную точку вверх или вниз. Пока стоит галочка, парная точка по другую сторону от середины пальца сдвигается в ответ, и руки сходятся. Без галочки та же правка на обеих руках даёт щель или нахлёст. Синяя точка — центр поворота.</figcaption>
+</figure>
+<p>Впадина между пальцами одной руки — это кончик пальца другой. У живой руки кончики стоят на заметно разной высоте, а впадины почти вровень. Здесь одни и те же длины служат и кончикам, и впадинам, поэтому кончики отличаются примерно вдвое меньше, чем в жизни.</p>
+<p>Саму ладонь рисовал генератор изображений: ему нужно было заполнить вычисленный трафарет. В первом трафарете было пять похожих пальцев в ряд и ни одного большого. Генератор послушно нарисовал все пять и добавил на ладони ещё два больших: разумный ответ на неверный контур. Во втором трафарете четыре пальца, а большой намечен линией вдоль ладони. С ним и с переписанным запросом генератор нарисовал нужную руку.</p>
+<div class="row of-4">
+<figure style="--shape: 1.376"><img src="../made/past-stencil-five.jpg" width="1200" height="872" loading="lazy" alt="">
+<figcaption>Первый трафарет</figcaption></figure>
+<figure style="--shape: 1.375"><img src="../made/past-seven.jpg" width="1200" height="873" loading="lazy" alt="">
+<figcaption>Ответ: семь пальцев</figcaption></figure>
+<figure style="--shape: 1.378"><img src="../made/give-stencil-four.jpg" width="1200" height="871" loading="lazy" alt="">
+<figcaption>Второй трафарет</figcaption></figure>
+<figure style="--shape: 1.376"><img src="../made/give-palm.jpg" width="1200" height="872" loading="lazy" alt="">
+<figcaption>Ладонь, которая вошла в картину</figcaption></figure>
+</div>
+<details><summary>Запрос целиком</summary><p lang="en">The attached picture is a stencil: a white silhouette of a hand with a sleeve on flat bright green, landscape. Fill the white shape with a finished 19th century steel engraving in fine black ink lines and cross-hatching on white paper. Keep the outline of the white shape exactly where it is: same framing, same size, same four long fingers pointing right, same gaps, same wrist. The subject is the open PALM of an old man&#x27;s right hand, seen flat from straight above. The four fingers from top to bottom: little finger, ring finger, middle finger, index finger. The black line in the stencil is the upper contour of the THUMB: the thumb is held close to the hand and lies along the lower edge of the palm, in front of it, in the area below that line; its rounded tip with the pad points right and ends at the root of the index finger. The thumb does not stick out of the white shape. Exactly four fingers and one thumb, nothing more. Show heart line, head line and life line, the creases of the finger joints, the pads, the ball of the thumb, fine wrinkles of the wrist. No fingernails: this is the palm side. On the left a coarse linen shirt cuff with a button and a folded sleeve that runs off the left edge. The hand is LIGHT: mostly white paper, hatching only for the shading. The green stays flat pure #00FF00 without shadow, gradient or texture. No text, no border.</p></details>
+<p>«Оставь контур точно на месте» для генератора остаётся просьбой, и рисунок расходится с трафаретом местами на треть расстояния между соседними пальцами одной руки. Поэтому последнее слово за кодом. Он обращается с рисунком как с листом резины: за 160 шагов подтягивает края к точному контуру, и складки ладони изгибаются вместе с ними.</p>
+<figure class="walk" style="--shape: 1.000">
+<img src="../made/fit/00.jpg" data-frames="../made/fit/" width="900" height="900" loading="lazy" alt="Гравированная ладонь, которую подтягивают к точному контуру">
+<div class="range" hidden><span>как нарисовано</span><input type="range" min="0" max="19" value="0" autocomplete="off" aria-label="Шаг подгонки"><span>подогнано</span></div><output data-said="Шаг {step} из 160: не совпадает {miss}% площади руки" data-values="{&quot;step&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;8&quot;, &quot;10&quot;, &quot;16&quot;, &quot;24&quot;, &quot;40&quot;, &quot;41&quot;, &quot;42&quot;, &quot;44&quot;, &quot;50&quot;, &quot;80&quot;, &quot;81&quot;, &quot;90&quot;, &quot;160&quot;], &quot;miss&quot;: [&quot;8.7&quot;, &quot;4.3&quot;, &quot;2.4&quot;, &quot;1.8&quot;, &quot;1.6&quot;, &quot;1.5&quot;, &quot;1.4&quot;, &quot;1.3&quot;, &quot;1.3&quot;, &quot;1.2&quot;, &quot;1.2&quot;, &quot;1.2&quot;, &quot;0.6&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.4&quot;, &quot;0.4&quot;, &quot;0.4&quot;]}" hidden></output>
+<figcaption><span hidden>Подвигайте ползунок. </span>Красным показано, где рисунок выходит за точный контур. Синяя сетка расчерчена на самом рисунке и гнётся вместе с ним.</figcaption>
+</figure>
+<details class="code"><summary>Код подгонки, сокращённый</summary><pre><code>for blur in np.repeat([8.0, 5.0, 3.0, 2.0], 40):
+    # want, have: signed distances to the two outlines, positive inside
+    miss = want - sample(have, here + shift)
+    pull = 0.7 * miss * gradient(have, here + shift)
+    shift = smooth(shift + pull, blur)</code></pre></details>
+<p>Одно время тёмная рука была отдельным рисунком, чёрной перчаткой. Швы и костяшки у неё были как на тыльной стороне, а большой палец — как со стороны ладони. Два ИИ-рецензента насчитали пять пальцев и ничего серьёзного не нашли. Роман, автор проекта, сразу увидел, что такой перчатки не бывает. Второй рисунок выбросили: теперь тёмная рука — это светлая, повёрнутая и обращённая в негатив.</p>
+<div class="row of-2">
+<figure style="--shape: 1.543"><img src="../made/past-glove.jpg" width="1100" height="713" loading="lazy" alt="">
+<figcaption>Швы тыльной стороны, а большой палец — ладонной</figcaption></figure>
+<figure style="--shape: 1.543"><img src="../made/give-negative.jpg" width="1100" height="713" loading="lazy" alt="">
+<figcaption>Светлая ладонь, повёрнутая и обращённая в негатив</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="one-number" class="chapter">
+<div class="opening"><h2>Одно число</h2><p>Метаморфоза, целиком нарисованная кодом: без генератора изображений и без 3D.</p></div>
+
+<article id="how-yarn">
+<div class="condition">
+<h3 lang="en">Smokewick</h3>
+<p class="formula"><i>t</i>&nbsp;=&nbsp;0&nbsp;…&nbsp;1</p>
+<a href="../pictures/large/yarn.jpg"><img src="../pictures/small/yarn.jpg" width="1200" height="1500" loading="lazy" alt="Гравюра: город из островерхих домов, который книзу становится вязаньем на спицах"></a>
+</div>
+<div class="story">
+<p>Вязаная петля вверх ногами выглядит как две наклонные половинки, которые сходятся вверху. Двускатная крыша тоже. Из этого сходства и выросла картина. Все клетки полотна рисует одна функция с аргументом <i>t</i>: при <i>t</i> = 0 она рисует петлю, при <i>t</i> = 1 — дом. Для неё петля и дом состоят из одних и тех же частей: два ската, штрихи на них, стена под ними. Для каждой части Claude задал, какая она в начале и в конце и между какими значениями <i>t</i> меняется.</p>
+<figure class="walk" style="--shape: 1.049">
+<img src="../made/stitch/08.jpg" data-frames="../made/stitch/" width="640" height="610" loading="lazy" alt="Вязаные петли, которые превращаются в дома с черепичными крышами">
+<div class="range" hidden><span>петля</span><input type="range" min="0" max="20" value="8" autocomplete="off" aria-label="Значение t"><span>дом</span></div><output data-said="t = {t}" data-values="{&quot;t&quot;: [&quot;0.00&quot;, &quot;0.05&quot;, &quot;0.10&quot;, &quot;0.15&quot;, &quot;0.20&quot;, &quot;0.25&quot;, &quot;0.30&quot;, &quot;0.35&quot;, &quot;0.40&quot;, &quot;0.45&quot;, &quot;0.50&quot;, &quot;0.55&quot;, &quot;0.60&quot;, &quot;0.65&quot;, &quot;0.70&quot;, &quot;0.75&quot;, &quot;0.80&quot;, &quot;0.85&quot;, &quot;0.90&quot;, &quot;0.95&quot;, &quot;1.00&quot;]}" hidden></output>
+<figcaption><span hidden>Подвигайте ползунок. </span>Клетки рисует та же функция, что и на картине.</figcaption>
+</figure>
+<p>Округлые половинки распрямляются в скаты крыши. Штрихи, которые лежали наискосок, как скрученная пряжа, поворачиваются вдоль конька и становятся рядами черепицы. Из темноты между петлями поднимаются стены, затем появляются трубы и окна. На картине <i>t</i> растёт от ряда к ряду: у спицы чистая вязка, наверху готовый город. Случайность делает дома разными и чуть сдвигает <i>t</i> от клетки к клетке.</p>
+<details class="code"><summary>Как части клетки зависят от t, сокращённый код</summary><pre><code>def ease(low, high, t):  # 0 up to low, 1 from high on, smooth in between
+    t = np.clip((t - low) / (high - low), 0, 1)
+    return t * t * (3 - 2 * t)
+
+def mix(a, b, t):
+    return a + (b - a) * t
+
+ridge   = mix(118, 104, t)                    # its height above the eaves
+depth   = mix(178, 128, t)                    # of a slope, front to back
+rounded = 1 - ease(0.15, 0.75, t)             # yarn is round, a roof is flat
+strokes = mix(24, 90, ease(0.12, 0.80, t))    # degrees: twist of yarn, rows of tiles
+wall    = 185 * t                             # its height
+dark    = 1 - ease(0.10, 0.55, t)             # the gap between two stitches
+windows = ease(0.35, 0.95, t)                 # from nothing to full size
+chimney = ease(0.55, 0.95, t)</code></pre></details>
+<p>Дым замыкает картину в кольцо: 43 струи из 43 труб собираются в одну нить, и она спускается к последней петле на спице. Труднее всего дался стык, потому что штрихи дыма идут вдоль струи, а штрихи пряжи — поперёк нити. Поэтому штрихи в начале пряжи заходят в дым и постепенно принимают его направление.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/join-cut.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Просто приставлены друг к другу</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/join-combed.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Штрихи заходят в дым</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="scene" class="chapter">
+<div class="opening"><h2>Построено в 3D</h2><p>Стена, которую можно построить, и дом, который построить нельзя. Обе сцены в Blender написаны кодом, вплоть до мебели и света. Готовые модели взяты только для человеческих тел, а позы и одежду им задаёт код.</p></div>
+
+<article id="how-border">
+<div class="condition">
+<h3 lang="en">The Border</h3>
+<p class="formula"><i>P</i>(360°,&nbsp;<i>v</i>,&nbsp;<i>n</i>)&nbsp;= <i>P</i>(0°,&nbsp;−<i>v</i>,&nbsp;−<i>n</i>)</p>
+<a href="../pictures/large/border.jpg"><img src="../pictures/small/border.jpg" width="1200" height="864" loading="lazy" alt="Гравюра: кольцо крепостной стены, часовые внутри и снаружи, маляр ведёт по стене чёрную черту"></a>
+</div>
+<div class="story">
+<p>Это лента Мёбиуса, вполне возможный предмет: кольцо замкнуто с полуоборотом, и через круг верх стены приходит туда, где был низ. <i>P</i> — это точка стены: первое число — угол по кольцу, <i>v</i> — высота от середины стены, <i>n</i> — глубина в её толщину. Через круг и <i>v</i>, и <i>n</i> меняют знак. Поэтому внутренняя и внешняя стороны здесь — одна и та же сторона, и все часовые, внутри и снаружи, стоят по одну сторону стены. Линии маляра нужно пройти два круга, 138 метров, чтобы вернуться к нему.</p>
+<figure class="play" data-play="wall" style="--shape: 1.42" data-said="Круг {lap} из 2, {metres} м из {all}">
+<div class="stage" data-label="Стена из картины The Border, модель можно вращать"><figure style="--shape: 1.408"><img src="../made/border-side.jpg" width="1600" height="1136" loading="lazy" alt="">
+<figcaption>Одна цветовая шкала вдоль двух кругов линии. Слева, где стена переворачивается, цвет переходит с внешней стороны на внутреннюю без всякой границы.</figcaption></figure></div>
+<div class="panel" hidden>
+<button type="button" name="go" data-start="Запустить" data-stop="Остановить"></button>
+<button type="button" name="reset">Вернуть как было</button>
+<label class="amount"><span>Переворот занимает <span class="turn"></span></span>
+<input type="range" name="turn" min="60" max="300" value="190" step="2" autocomplete="off"></label>
+<output class="says" aria-live="off"></output>
+</div>
+<figcaption hidden>Покрутите стену. Красный шар идёт по линии маляра. Он нигде не переходит через край, но через круг оказывается за стеной, прямо напротив начала, и возвращается только после второго.</figcaption>
+</figure>
+<p>Готовую картинку каменной кладки на такую стену не наклеить. Через круг стена приходит к своему началу вверх ногами, картинка вместе с ней, и там, где она встретилась бы сама с собой, ряды камней не сошлись бы. Поэтому кладку рисует формула. Для каждого пикселя код находит место на стене и отсчитывает ряды камней от её середины, одинаково вверх и вниз. Поэтому и после переворота ряды сходятся.</p>
+<details class="code"><summary>Вся форма стены в коде</summary><pre><code>R = 11  # metres, the radius of the ring
+
+def twist(a):  # angles in radians, a from 0 to 2 * pi
+    t = np.clip((a - np.pi) / np.radians(95), -1, 1)
+    s = (t + 1) / 2
+    f = np.pi * (s**3 * (10 - 15 * s + 6 * s**2) - 1)
+    return f, 2.1 + np.cos(t * np.pi / 2)**2
+
+def place(a, v, n):
+    f, middle = twist(a)  # the turn of the wall, its height
+    r = R + v * np.sin(f) + n * np.cos(f)
+    z = middle + v * np.cos(f) - n * np.sin(f)
+    return r * np.cos(a), r * np.sin(a), z</code></pre></details>
+<p>Одно место выходило смятым. Стена переворачивалась на слишком коротком участке, 104° кольца. Полоса стены стояла там к зрителю ребром, и кладка складывалась в линию. Поменялось одно число: теперь переворот стены занимает 190°.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/past-short-turn.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Переворот занимает 104°</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/border-long-turn.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Переворот занимает 190°</figcaption></figure>
+</div>
+<p>Почему 190°? Если переворот занимает меньше примерно 110°, часть стены на нём видна с ребра, как на левом рисунке. Если больше примерно 210°, наклонённая стена подходит слишком близко к двум часовым.</p>
+</div>
+</article>
+
+<article id="how-neighbours">
+<div class="condition">
+<h3 lang="en">The Neighbours Upstairs</h3>
+<p class="formula">(<i>x</i>,&nbsp;<i>y</i>,&nbsp;<i>z</i>)&nbsp;≈ (<i>x</i>&nbsp;+&nbsp;12,&nbsp;<i>y</i>&nbsp;+&nbsp;12,&nbsp;<i>z</i>&nbsp;+&nbsp;12)</p>
+<a href="../pictures/large/neighbours.jpg"><img src="../pictures/small/neighbours.jpg" width="1200" height="1104" loading="lazy" alt="Гравюра: дом вокруг двора в разрезе, в квартирах стучат, барабанят, танцуют и прыгают, соседи бьют в потолок палками красных щёток"></a>
+</div>
+<div class="story">
+<p>Четыре квартиры идут вокруг двора, каждая этажом выше предыдущей, и первая снова оказывается над четвёртой. Камера без перспективы смотрит вдоль диагонали и не замечает сдвига на одну и ту же величину по <i>x</i>, <i>y</i> и <i>z</i>: знак ≈ в формуле значит, что обе точки попадают в одно место картины. Размеры дома подобраны так, что его конец расходится с началом ровно на такой сдвиг: на 12 метров вверх, то есть на четыре этажа, и на 12 метров вдоль каждой из стен.</p>
+<figure class="walk" style="--shape: 1.429">
+<img src="../made/turn/00.jpg" data-frames="../made/turn/" width="1000" height="700" loading="lazy" alt="Дом, снятый движущейся камерой: первая квартира синяя на земле и красная наверху">
+<div class="range" hidden><span>как на картине</span><input type="range" min="0" max="24" value="0" autocomplete="off" aria-label="Положение камеры"><span>сбоку</span></div>
+<figcaption><span hidden>Обойдите дом. </span>Синим показана первая квартира на земле, красным — она же над четвёртой. С исходной точки красная в точности закрывает синюю.</figcaption>
+</figure>
+<p>Сцена отрендерена дважды: с квартирой на земле и с её копией наверху. Камера сдвига не видит, поэтому рендеры различаются только у двух концов квартиры. Слева копия наверху заслонила бы соседей, а справа квартира на земле сама спряталась бы за соседней. Поэтому левая часть картины взята из первого рендера, а правая из второго.</p>
+<div class="row of-3">
+<figure style="--shape: 1.087"><img src="../made/house-low.jpg" width="1000" height="920" loading="lazy" alt="">
+<figcaption>Отсюда взята левая часть</figcaption></figure>
+<figure style="--shape: 1.087"><img src="../made/house-high.jpg" width="1000" height="920" loading="lazy" alt="">
+<figcaption>Отсюда правая</figcaption></figure>
+<figure style="--shape: 1.087"><img src="../made/house-joined.jpg" width="1400" height="1288" loading="lazy" alt="">
+<figcaption>Вместе</figcaption></figure>
+</div>
+<p>Обычный свет выдал бы стык: одна копия стоит среди стен, другая на открытом месте. Поэтому яркость поверхности считается только по её собственному тону, направлению и предметам не дальше 1,4 метра. Если взять меньше, комнаты выглядят плоскими, а примерно с трёх метров начинает проступать стык. Если бы тень доставала так же далеко, как в жизни, через двор прошла бы ровная граница. Оставшаяся разница у основания квартиры плавно сведена на двух метрах.</p>
+<p>Вся серия напечатана чёрным. Только здесь чёрный прятал главное: было плохо видно, что соседи стучат. Поэтому красный есть только на этой картине: им напечатаны щётки и всё, чем шумят этажом выше.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/past-black.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Только чёрный</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/neighbours-red.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>На картине</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="engraver" class="chapter">
+<div class="opening"><h2>Гравёр</h2><p>Программа, которая превращает серый рендер в гравюру. Она обработала The Border и The Neighbours Upstairs.</p></div>
+
+<div class="condition"><p class="formula"><i>u</i>(<i>x</i>,&nbsp;<i>y</i>,&nbsp;<i>z</i>)&nbsp;∈&nbsp;ℤ</p></div>
+<div class="story">
+<p>Обычный графический фильтр видит только яркость картинки. Эта программа получает от Blender ещё и то, что лежит в каждом пикселе: какой там материал, где эта точка в пространстве и куда обращена поверхность. Линия проходит там, где функция <i>u</i> от координат точки принимает целое значение, а толщину линии задаёт свет.</p>
+<div class="row of-6">
+<figure style="--shape: 1.000"><img src="../made/pass-tone.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Свет</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-normal.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Направление</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-look.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Материал</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-place.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Высота</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-lines.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Функция u</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-ink.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Гравюра</figcaption></figure>
+</div>
+<p>На гладкой стене в The Neighbours Upstairs функция равна высоте, делённой на шаг линий (5,2 см), на полу — расстоянию вдоль пола, тоже делённому на шаг. Круглые предметы рассечены плоскостями: одежда людей на этой картине, кроме красного платья, — горизонтальными, почти всё остальное — наклонными. Линии сами огибают рукав или ванну, хотя их форма в программе нигде не описана. Где темнее, поверх первого слоя ложится второй, накрест.</p>
+<div class="row of-4">
+<figure style="--shape: 1.000"><img src="../made/ball-tone.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Свет</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-level.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Горизонтальные сечения</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-slanted.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Наклонные сечения</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-crossed.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Второй слой</figcaption></figure>
+</div>
+<details class="code"><summary>Функция, которая проводит всю штриховку</summary><pre><code>def lines(u, ink, pixels):
+    # lines at whole numbers of u that cover the share `ink`,
+    # paler if they are thinner than a pixel;
+    # pixels: the distance between two lines, in pixels
+    away = np.abs(u - np.round(u))
+    line = np.clip((ink / 2 - away) * pixels + 0.5, 0, 1)
+    return line * np.clip(ink * pixels, 0, 1)</code></pre></details>
+<figure class="play" data-play="ball" style="--shape: 1">
+<div class="stage" data-label="Шар, нарисованный штрихами; свет можно двигать"><figure style="--shape: 1.000"><img src="../made/ball-crossed.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Шар, нарисованный этой функцией</figcaption></figure></div>
+<div class="panel" hidden>
+<label class="amount"><span>Наклон сечений</span>
+<input type="range" name="tilt" min="0" max="80" value="35" step="1" autocomplete="off"></label>
+<label class="amount"><span>Число линий</span>
+<input type="range" name="density" min="8" max="36" value="22" step="1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="crossed" autocomplete="off" checked> Второй слой</label>
+
+</div>
+<figcaption hidden>Та же функция на JavaScript. Подвигайте красную точку: этим местом шар повёрнут к свету.</figcaption>
+</figure>
+</div>
+</section>
+
+
+<section id="known" class="chapter">
+<div class="opening"><h2>Самые близкие работы</h2><div><p>Все эти приёмы известны. В конце декабря 2026 года мы искали похожие работы по словам, а не по картинкам. Здесь самые близкие из найденных.</p></div></div>
+<dl>
+<dt>Картины, которые можно перевернуть</dt><dd><a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/whirlpools">«Водовороты»</a> Эшера, 1957: после пол-оборота рисунок тот же, только красный и серый меняются местами. В <a href="https://kuniyoshiproject.com/Faces%20That%20Can%20Be%20Inverted.htm">японских гравюрах-перевёртышах</a> XIX века после поворота видно другое лицо</dd>
+<dt>Картина, которая при повороте становится негативом</dt><dd><a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/repeating-reptiles">Чёрные и белые рептилии</a> Эшера, рисунок № 75, 1949. На <a href="https://peoplesgdarchive.org/item/19981/exhibition-poster-shigeo-fukuda-at-keio-department-store">плакате Сигэо Фукуды</a>, 1975, промежутки между чёрными мужскими ногами — это белые женские, но негатива при повороте не получается</dd>
+<dt>Подгонка рисунка под вычисленный контур</dt><dd><a href="https://grail.cs.washington.edu/wp-content/uploads/2015/08/kaplan_siggraph2000.pdf">Escherization</a>, Kaplan и Salesin, 2000: программа ищет плитку, близкую к заданному контуру, а потом деформирует под неё рисунок. В <a href="https://arxiv.org/abs/2309.14564">Generative Escher Meshes</a>, Aigerman и Groueix, 2023, готового контура нет: плитка и рисунок на ней подбираются одновременно, а направляет подбор генератор изображений</dd>
+<dt>Узор, который вырастает в город</dt><dd><a href="https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/metamorphose-ii">«Метаморфоза II»</a> Эшера, 1939–1940. Kaplan в статье <a href="https://archive.bridgesmathart.org/2008/bridges2008-39.pdf">Metamorphosis in Escher’s Art</a>, 2008, делит переходы Эшера на шесть видов; узор, который становится городом, — один из них</dd>
+<dt>Стена с одной стороной</dt><dd><a href="https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/mobius-strip-ii">«Лента Мёбиуса II»</a> Эшера, 1963: по ленте ходят муравьи. Под Бирмингемом строят монумент в форме ленты Мёбиуса из бетона и миллиона кирпичей; <a href="https://www.rendel-ltd.com/2026/10/21/rendel-supports-a-major-milestone-on-the-eternal-wall-project/">первый из 188 сегментов</a> отлит в 2026 году</dd>
+<dt>Невозможное здание, которое выглядит цельным только с одной точки</dt><dd><a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/ascending-and-descending">«Восхождение и спуск»</a> Эшера, 1960, по идее <a href="https://en.wikipedia.org/wiki/Penrose_stairs">лестницы Пенроузов</a>, и <a href="https://www.andrewlipson.com/escher/ascending.html">модель из LEGO</a> (Lipson, Shiu), где лестница замыкается только с одной точки. <a href="https://www.eng.biu.ac.il/~weberof/Escher/Papers/savransky.pdf">Modeling and Rendering Escher-Like Impossible Scenes</a>, Savransky, Dimerman, Gotsman, 1999: как вычислить такую точку. Игра Monument Valley, 2014: её технический директор <a href="https://www.youtube.com/watch?v=mCCC9hQm6MM">показывает, как устроены невозможные здания</a></dd>
+<dt>Гравюра из 3D-сцены</dt><dd><a href="https://home.nr.no/~wolfgang/copper/copper.html">Computer Generated Copper Plates</a>, Leister, 1994: линии там тоже получаются из сечений сцены параллельными плоскостями</dd>
+<dt>Приёмы Эшера и ИИ</dt><dd><a href="https://ledbetterljoshua.github.io/regular-division/">Regular Division</a>, 2026: шесть интерактивных комнат, сделанных в коде вместе с Claude. В последней невозможную лестницу можно повернуть, и она распадётся</dd>
+<dt>Сначала код, потом генератор изображений</dt><dd><a href="https://arxiv.org/abs/2605.30248">GenClaw</a>, 2026: генератор обычно рисует всю картину по эскизу, сделанному кодом. В <a href="https://arxiv.org/abs/2612.17346">Code as Pixels</a>, 2026, код правит готовую или недорисованную картинку, а генератор обычно перерисовывает только исправленные места</dd>
+</dl>
+</section>
+</main>
+
+<script type="module" src="../made.js"></script>
+</body>
+</html>

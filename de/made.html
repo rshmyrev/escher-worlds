@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie die Bilder entstanden sind</title>
+<meta name="description" content="Bittet man einen Bildgenerator um ein Paradox nach Art von Escher, gelingt der Stil leicht, und ebenso leicht zerbricht die Konstruktion. Darum begannen diese fünf Bilder mit der Konstruktion: Das Paradox wurde als Bedingung formuliert, und ein Sprachmodell, Claude, schrieb Code, der das Bild so aufbaut, dass es sie erfüllt. Ein Bildmodell zeichnete nur zwei Dinge, einen alten Mann im Boot und eine offene Handfläche, und die Handfläche hat der Code an ihren genauen Umriss angepasst.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rshmyrev.github.io/escher-worlds/de/made.html">
+<meta property="og:title" content="Wie die Bilder entstanden sind">
+<meta property="og:description" content="Bittet man einen Bildgenerator um ein Paradox nach Art von Escher, gelingt der Stil leicht, und ebenso leicht zerbricht die Konstruktion. Darum begannen diese fünf Bilder mit der Konstruktion: Das Paradox wurde als Bedingung formuliert, und ein Sprachmodell, Claude, schrieb Code, der das Bild so aufbaut, dass es sie erfüllt. Ein Bildmodell zeichnete nur zwei Dinge, einen alten Mann im Boot und eine offene Handfläche, und die Handfläche hat der Code an ihren genauen Umriss angepasst.">
+<meta property="og:image" content="https://rshmyrev.github.io/escher-worlds/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://rshmyrev.github.io/escher-worlds/made.html">
+<link rel="alternate" hreflang="es" href="https://rshmyrev.github.io/escher-worlds/es/made.html">
+<link rel="alternate" hreflang="de" href="https://rshmyrev.github.io/escher-worlds/de/made.html">
+<link rel="alternate" hreflang="fr" href="https://rshmyrev.github.io/escher-worlds/fr/made.html">
+<link rel="alternate" hreflang="ru" href="https://rshmyrev.github.io/escher-worlds/ru/made.html">
+<link rel="alternate" hreflang="x-default" href="https://rshmyrev.github.io/escher-worlds/made.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../made.css">
+</head>
+<body>
+
+<header>
+<nav class="language"><a href="../made.html" lang="en" hreflang="en">English</a><a href="../es/made.html" lang="es" hreflang="es">Español</a><b lang="de" aria-current="page">Deutsch</b><a href="../fr/made.html" lang="fr" hreflang="fr">Français</a><a href="../ru/made.html" lang="ru" hreflang="ru">Русский</a></nav>
+<a class="back" href="./">Zu den Bildern</a>
+<h1>Wie die Bilder entstanden sind</h1>
+<div class="about">
+<p>Bittet man einen Bildgenerator um ein Paradox nach Art von Escher, gelingt der Stil leicht, und ebenso leicht zerbricht die Konstruktion. Darum begannen diese fünf Bilder mit der Konstruktion: Das Paradox wurde als Bedingung formuliert, und ein Sprachmodell, Claude, schrieb Code, der das Bild so aufbaut, dass es sie erfüllt. Ein Bildmodell zeichnete nur zwei Dinge, einen alten Mann im Boot und eine offene Handfläche, und die Handfläche hat der Code an ihren genauen Umriss angepasst.</p>
+</div>
+</header>
+
+<main>
+<table class="overview">
+<thead><tr><th scope="col">Bild</th><th scope="col">Formel</th><th scope="col">Gezeichnet von</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#how-bite" lang="en">Got a Bite</a></th><td><span class="formula"><i>f</i>(<i>p</i>) = <i>f</i>(−<i>p</i>)</span><br>eine halbe Drehung ändert nichts</td><td>Code; der Angler von Nano Banana 3</td></tr>
+<tr><th scope="row"><a href="#how-yarn" lang="en">Smokewick</a></th><td><span class="formula"><i>t</i> = 0 … 1</span><br>eine Zahl macht aus einer Masche ein Haus</td><td>nur Code</td></tr>
+<tr><th scope="row"><a href="#how-give" lang="en">Vice Versa</a></th><td><span class="formula"><i>h</i>(<i>x</i>) + <i>h</i>(−<i>x</i>) = 1</span><br>eine halbe Drehung ergibt das Negativ</td><td>Code; die Handfläche von Nano Banana 3</td></tr>
+<tr><th scope="row"><a href="#how-border" lang="en">The Border</a></th><td><span class="formula"><i>P</i>(360°, <i>v</i>, <i>n</i>) = <i>P</i>(0°, −<i>v</i>, −<i>n</i>)</span><br>nach einer Runde ist oben unten</td><td>Blender und ein Kupferstecher-Programm</td></tr>
+<tr><th scope="row"><a href="#how-neighbours" lang="en">The Neighbours Upstairs</a></th><td><span class="formula">(<i>x</i>, <i>y</i>, <i>z</i>) ≈ (<i>x</i> + 12, <i>y</i> + 12, <i>z</i> + 12)</span><br>eine Verschiebung, die die Kamera nicht sieht</td><td>Blender und ein Kupferstecher-Programm</td></tr>
+</tbody>
+</table>
+
+<section id="half-turn" class="chapter">
+<div class="opening"><h2>Eine halbe Drehung</h2><p>Zwei Bilder beruhen auf einer Drehung um 180°. Nur an diesen beiden war auch ein Bildmodell beteiligt, Nano Banana 3.</p></div>
+
+<article id="how-bite">
+<div class="condition">
+<h3 lang="en">Got a Bite</h3>
+<p class="formula"><i>f</i>(<i>p</i>)&nbsp;=&nbsp;<i>f</i>(−<i>p</i>)</p>
+<a href="../pictures/large/bite.jpg"><img src="../pictures/small/bite.jpg" width="1200" height="1488" loading="lazy" alt="Kupferstich: ein Angler in einem Boot und, kopfüber auf der anderen Seite des Wassers, ein zweiter, der ihm gleicht"></a>
+</div>
+<div class="story">
+<p>Die beiden Angler teilen sich eine einzige Angelschnur. Stellt man das Blatt auf den Kopf, bleibt es dasselbe Blatt: Die Farbe an einem Punkt <i>p</i>, von der Mitte aus gemessen, ist gleich der Farbe an −<i>p</i>.</p>
+<div class="row of-1">
+<figure style="--shape: 1.830"><img src="../made/bite-drawn.jpg" width="1400" height="765" loading="lazy" alt="">
+<figcaption>Alles, was das Bildmodell für dieses Bild gezeichnet hat. Was genau sein musste, stand nicht im Prompt.</figcaption></figure>
+</div>
+<details><summary>Der ganze Prompt</summary><p lang="en">Now a different picture in exactly the same engraving style (fine black ink lines, hatching, white paper tone in the light parts), on the same flat bright green background, landscape 4:3. One old fisherman sits in a small wooden rowing boat, seen exactly from the side at the height of the water, the boat perfectly horizontal, facing right. He wears a wide-brimmed hat, a thick knitted sweater and rubber boots, leans forward a little and looks attentively down in front of the boat. With both hands he holds a long thin wooden fishing rod that points to the right and a little upwards, far beyond the bow. The rod has no line and no float. The whole boat is visible with its full hull and keel, oars laid inside, a wicker basket beside him. No water, no reflection, no shadow, no text: only the man, the boat and the rod on flat green. Leave a green margin on all sides; the rod must not touch the edge.</p></details>
+<div class="row beside">
+<figure style="--shape: 0.806"><img src="../made/bite-turn.jpg" width="1400" height="1736" loading="lazy" alt="">
+<figcaption>Rot: die Schnur und ihre Kontrollpunkte. Blau: die Mitte.</figcaption></figure>
+<div>
+<p>Das Wasser, der Himmel, die Fische, die Spitze der Rute und die Schnur sind Formeln. Unter Wasser ist die Schnur eine Bézierkurve, deren vier Kontrollpunkte beim Drehen des Blattes die Plätze tauschen. So bildet eine halbe Drehung sie auf sich selbst ab, und sie muss durch die Mitte gehen.</p>
+<p>Es würde genügen, die obere Hälfte zu kopieren, zu drehen und unten anzusetzen. Die Symmetrie wäre genau, aber man sähe eine Naht. Die Linien des Wassers zittern ein wenig: Der Code biegt sie nach einem Zufallsmuster sanft nach oben und unten. Die mittlere Linie läuft genau auf der Naht. Die obere Hälfte biegt sie auf die eine Weise, die gedrehte auf die andere; an manchen Stellen verdoppelt sie sich, an anderen verschwindet sie. Deshalb ist das Zittern mit sich selbst abgestimmt: Wo eine Linie nach oben rückt, rückt der gegenüberliegende Punkt, jenseits der Blattmitte, um genau so viel nach unten. Dann passen die Hälften zusammen.</p>
+</div>
+</div>
+<div class="row of-2">
+<figure style="--shape: 3.125"><img src="../made/seam-broken.jpg" width="1000" height="320" loading="lazy" alt="">
+<figcaption>Zufälliges Zittern: Die mittlere Linie verdoppelt sich und verschwindet</figcaption></figure>
+<figure style="--shape: 3.125"><img src="../made/seam-whole.jpg" width="1000" height="320" loading="lazy" alt="">
+<figcaption>Abgestimmtes Zittern: Die Linie trifft auf sich selbst</figcaption></figure>
+</div>
+<details class="code"><summary>Der Code für die halbe Drehung und das Zittern</summary><pre><code>half = lambda a: a[::-1, ::-1]                  # half a turn
+odd  = lambda noise: (noise - half(noise)) / 2  # up here, down by as much there
+
+whole = np.concatenate([upper, half(upper)])</code></pre></details>
+<p>Am Ende dreht das Skript das fertige Bild um 180° und vergleicht es mit sich selbst: Jedes Pixel stimmt überein.</p>
+</div>
+</article>
+
+<article id="how-give">
+<div class="condition">
+<h3 lang="en">Vice Versa</h3>
+<p class="formula"><i>h</i>(<i>x</i>)&nbsp;+&nbsp;<i>h</i>(−<i>x</i>)&nbsp;=&nbsp;1</p>
+<a href="../pictures/large/give.jpg"><img src="../pictures/small/give.jpg" width="1200" height="1363" loading="lazy" alt="Kupferstich: helle Handflächen von links und dunkle von rechts, die Finger greifen ineinander"></a>
+</div>
+<div class="story">
+<p>Die Hände haben eine gemeinsame Grenze, darum kann ein Finger nicht jede beliebige Form haben. Wo ein heller Finger dünner ist, ist sein dunkler Nachbar dicker. Die dunkle Hand ist aber die gedrehte helle, und neben der Spitze eines hellen Fingers liegt der Ansatz eines dunklen. Um so viel, wie ein Finger zur Spitze hin schmaler wird, muss er also zum Ansatz hin breiter werden. Genau das sagt die Formel: <i>h</i> ist die halbe Breite des Fingers, <i>x</i> die Stelle auf seiner Länge, mit null in der Mitte, und 1 der Abstand zwischen den Mittellinien eines hellen Fingers und des dunklen daneben.</p>
+<p>Ein Finger mit geraden Seiten, der gleichmäßig schmaler wird, täte es auch; der Knopf „Gerade Seiten“ unter der nächsten Zeichnung zeigt ihn. Er sieht aus wie ein Keil. Im Bild sind die Seiten deshalb leicht gewellt, und der Finger wird in zwei Stufen schmaler, eher wie ein echter mit seinen Gelenken.</p>
+<details class="code"><summary>Die Breite des Fingers im Code</summary><pre><code>h(x) = 0.5 - 0.062 * x           # thins evenly
+           - 0.030 * sin(2.3 * x)  # the wave</code></pre></details>
+<figure class="play" data-play="fingers" style="--shape: 1.235" data-met="Die Hände passen zusammen: keine Lücken, keine Überlappungen" data-gap="diese Stelle gehört keiner Hand" data-overlap="diese Stelle beanspruchen beide Hände">
+<div class="stage"><figure style="--shape: 1.231"><img src="../made/give-line.jpg" width="1600" height="1300" loading="lazy" alt="">
+<figcaption>Eine einzige Linie zeichnet die Finger beider Hände. Blau: der Mittelpunkt der halben Drehung.</figcaption></figure></div>
+<div class="panel" hidden>
+<label class="check"><input type="checkbox" name="keep" autocomplete="off" checked> Gegenstück mitbewegen</label>
+<button type="button" name="reset">Wie im Bild</button>
+<button type="button" name="straight">Gerade Seiten</button>
+<output class="says" aria-live="off"></output>
+</div>
+<figcaption hidden>Ziehen Sie einen roten Punkt nach oben oder unten. Solange das Häkchen gesetzt ist, bewegt sich sein Gegenstück auf der anderen Seite der Fingermitte mit, und die Hände passen zusammen. Ohne Häkchen hinterlässt dieselbe Änderung an beiden Händen eine Lücke oder eine Überlappung. Der blaue Punkt ist der Mittelpunkt der halben Drehung.</figcaption>
+</figure>
+<p>Die Kerbe zwischen zwei Fingern der einen Hand ist die Spitze eines Fingers der anderen. An einer echten Hand liegen die Spitzen auf deutlich unterschiedlicher Höhe und die Kerben fast auf einer Linie. Hier dienen dieselben Längen für beides, darum unterscheiden sich die Spitzen nur etwa halb so stark wie in Wirklichkeit.</p>
+<p>Die Handfläche selbst blieb dem Bildmodell überlassen; es sollte eine berechnete Schablone füllen. Die erste Schablone hatte fünf ähnliche Finger in einer Reihe und keinen Daumen. Das Modell hielt sich daran, zeichnete die fünf und fügte auf der Handfläche zwei Daumen hinzu: eine vernünftige Antwort auf einen falschen Umriss. Die zweite Schablone hat vier Finger, und der Daumen ist eine Linie entlang der Handfläche. Mit ihr und einem neu geschriebenen Prompt zeichnete das Modell die Hand, die gebraucht wurde.</p>
+<div class="row of-4">
+<figure style="--shape: 1.376"><img src="../made/past-stencil-five.jpg" width="1200" height="872" loading="lazy" alt="">
+<figcaption>Die erste Schablone</figcaption></figure>
+<figure style="--shape: 1.375"><img src="../made/past-seven.jpg" width="1200" height="873" loading="lazy" alt="">
+<figcaption>Die Antwort: sieben Finger</figcaption></figure>
+<figure style="--shape: 1.378"><img src="../made/give-stencil-four.jpg" width="1200" height="871" loading="lazy" alt="">
+<figcaption>Die zweite Schablone</figcaption></figure>
+<figure style="--shape: 1.376"><img src="../made/give-palm.jpg" width="1200" height="872" loading="lazy" alt="">
+<figcaption>Die Handfläche, die im Bild verwendet wird</figcaption></figure>
+</div>
+<details><summary>Der ganze Prompt</summary><p lang="en">The attached picture is a stencil: a white silhouette of a hand with a sleeve on flat bright green, landscape. Fill the white shape with a finished 19th century steel engraving in fine black ink lines and cross-hatching on white paper. Keep the outline of the white shape exactly where it is: same framing, same size, same four long fingers pointing right, same gaps, same wrist. The subject is the open PALM of an old man&#x27;s right hand, seen flat from straight above. The four fingers from top to bottom: little finger, ring finger, middle finger, index finger. The black line in the stencil is the upper contour of the THUMB: the thumb is held close to the hand and lies along the lower edge of the palm, in front of it, in the area below that line; its rounded tip with the pad points right and ends at the root of the index finger. The thumb does not stick out of the white shape. Exactly four fingers and one thumb, nothing more. Show heart line, head line and life line, the creases of the finger joints, the pads, the ball of the thumb, fine wrinkles of the wrist. No fingernails: this is the palm side. On the left a coarse linen shirt cuff with a button and a folded sleeve that runs off the left edge. The hand is LIGHT: mostly white paper, hatching only for the shading. The green stays flat pure #00FF00 without shadow, gradient or texture. No text, no border.</p></details>
+<p>„Lass den Umriss der weißen Form genau dort, wo er ist“ bleibt nur eine Bitte, und die Zeichnung verfehlt die Schablone um bis zu ein Drittel des Abstands zwischen zwei benachbarten Fingern der Hand. Das letzte Wort hat deshalb der Code. Er behandelt die Zeichnung wie ein Gummituch: In 160 Schritten zieht er die Ränder auf den genauen Umriss, und die Falten der Handfläche biegen sich mit.</p>
+<figure class="walk" style="--shape: 1.000">
+<img src="../made/fit/00.jpg" data-frames="../made/fit/" width="900" height="900" loading="lazy" alt="Eine gestochene Handfläche, die auf einen genauen Umriss gezogen wird">
+<div class="range" hidden><span>wie gezeichnet</span><input type="range" min="0" max="19" value="0" autocomplete="off" aria-label="Der Schritt der Anpassung"><span>angepasst</span></div><output data-said="Schritt {step} von 160: {miss} % der Fläche der Hand passen nicht" data-values="{&quot;step&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;8&quot;, &quot;10&quot;, &quot;16&quot;, &quot;24&quot;, &quot;40&quot;, &quot;41&quot;, &quot;42&quot;, &quot;44&quot;, &quot;50&quot;, &quot;80&quot;, &quot;81&quot;, &quot;90&quot;, &quot;160&quot;], &quot;miss&quot;: [&quot;8.7&quot;, &quot;4.3&quot;, &quot;2.4&quot;, &quot;1.8&quot;, &quot;1.6&quot;, &quot;1.5&quot;, &quot;1.4&quot;, &quot;1.3&quot;, &quot;1.3&quot;, &quot;1.2&quot;, &quot;1.2&quot;, &quot;1.2&quot;, &quot;0.6&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.5&quot;, &quot;0.4&quot;, &quot;0.4&quot;, &quot;0.4&quot;]}" hidden></output>
+<figcaption><span hidden>Bewegen Sie den Regler. </span>Rot: wo die Zeichnung über den genauen Umriss hinausgeht. Das blaue Gitter ist auf die Zeichnung gelegt und verbiegt sich mit ihr.</figcaption>
+</figure>
+<details class="code"><summary>Der Code für die Anpassung, gekürzt</summary><pre><code>for blur in np.repeat([8.0, 5.0, 3.0, 2.0], 40):
+    # want, have: signed distances to the two outlines, positive inside
+    miss = want - sample(have, here + shift)
+    pull = 0.7 * miss * gradient(have, here + shift)
+    shift = smooth(shift + pull, blur)</code></pre></details>
+<p>Eine Zeit lang war die dunkle Hand eine zweite Zeichnung, ein schwarzer Handschuh. Er hatte die Nähte und Knöchel eines Handrückens und den Daumen der Innenseite. Zwei KI-Prüfer zählten fünf Finger und fanden nichts Ernstes. Roman, der Autor des Projekts, sah sofort, dass es einen solchen Handschuh nicht geben kann. Die zweite Zeichnung wurde verworfen: Die dunkle Hand ist jetzt die helle, gedreht und invertiert.</p>
+<div class="row of-2">
+<figure style="--shape: 1.543"><img src="../made/past-glove.jpg" width="1100" height="713" loading="lazy" alt="">
+<figcaption>Die Nähte des Handrückens, der Daumen der Innenseite</figcaption></figure>
+<figure style="--shape: 1.543"><img src="../made/give-negative.jpg" width="1100" height="713" loading="lazy" alt="">
+<figcaption>Die helle Handfläche, gedreht und invertiert</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="one-number" class="chapter">
+<div class="opening"><h2>Eine Zahl</h2><p>Eine Metamorphose, ganz mit Code gezeichnet, ohne Bildmodell und ohne 3D.</p></div>
+
+<article id="how-yarn">
+<div class="condition">
+<h3 lang="en">Smokewick</h3>
+<p class="formula"><i>t</i>&nbsp;=&nbsp;0&nbsp;…&nbsp;1</p>
+<a href="../pictures/large/yarn.jpg"><img src="../pictures/small/yarn.jpg" width="1200" height="1500" loading="lazy" alt="Kupferstich: eine Stadt mit steilen Dächern, die nach unten hin zu einem Gestrick auf Nadeln wird"></a>
+</div>
+<div class="story">
+<p>Eine gestrickte Masche besteht, auf den Kopf gestellt, aus zwei schrägen Schenkeln, die sich oben treffen. Ein Satteldach auch. Aus dieser Ähnlichkeit ist das Bild entstanden. Eine einzige Funktion zeichnet jede Zelle des Gestricks, und ihr Argument ist <i>t</i>: Bei <i>t</i> = 0 zeichnet sie eine Masche, bei <i>t</i> = 1 ein Haus. Für die Funktion bestehen beide aus denselben Teilen: zwei Schrägen, den Strichen darauf, der Wand darunter. Claude hat für jeden Teil festgelegt, wie er am Anfang und am Ende aussieht und zwischen welchen Werten von <i>t</i> er sich verändert.</p>
+<figure class="walk" style="--shape: 1.049">
+<img src="../made/stitch/08.jpg" data-frames="../made/stitch/" width="640" height="610" loading="lazy" alt="Gestrickte Maschen, die sich in Häuser mit Ziegeldächern verwandeln">
+<div class="range" hidden><span>Masche</span><input type="range" min="0" max="20" value="8" autocomplete="off" aria-label="Der Wert von t"><span>Haus</span></div><output data-said="t = {t}" data-values="{&quot;t&quot;: [&quot;0.00&quot;, &quot;0.05&quot;, &quot;0.10&quot;, &quot;0.15&quot;, &quot;0.20&quot;, &quot;0.25&quot;, &quot;0.30&quot;, &quot;0.35&quot;, &quot;0.40&quot;, &quot;0.45&quot;, &quot;0.50&quot;, &quot;0.55&quot;, &quot;0.60&quot;, &quot;0.65&quot;, &quot;0.70&quot;, &quot;0.75&quot;, &quot;0.80&quot;, &quot;0.85&quot;, &quot;0.90&quot;, &quot;0.95&quot;, &quot;1.00&quot;]}" hidden></output>
+<figcaption><span hidden>Bewegen Sie den Regler. </span>Die Zellen zeichnet dieselbe Funktion wie im Bild.</figcaption>
+</figure>
+<p>Die runden Schenkel strecken sich zu Dachflächen. Die Striche, schräg wie die Drehung des Garns, richten sich parallel zum First aus und werden zu Ziegelreihen. Aus dem Dunkel zwischen den Maschen wachsen Wände, dann kommen Schornsteine und Fenster. Im Bild wächst <i>t</i> von Reihe zu Reihe: Die Reihen an der Nadel sind reines Gestrick, die obersten eine fertige Stadt. Der Zufall macht die Häuser verschieden und verschiebt <i>t</i> ein wenig von Zelle zu Zelle.</p>
+<details class="code"><summary>Wie die Teile einer Zelle von t abhängen, gekürzter Code</summary><pre><code>def ease(low, high, t):  # 0 up to low, 1 from high on, smooth in between
+    t = np.clip((t - low) / (high - low), 0, 1)
+    return t * t * (3 - 2 * t)
+
+def mix(a, b, t):
+    return a + (b - a) * t
+
+ridge   = mix(118, 104, t)                    # its height above the eaves
+depth   = mix(178, 128, t)                    # of a slope, front to back
+rounded = 1 - ease(0.15, 0.75, t)             # yarn is round, a roof is flat
+strokes = mix(24, 90, ease(0.12, 0.80, t))    # degrees: twist of yarn, rows of tiles
+wall    = 185 * t                             # its height
+dark    = 1 - ease(0.10, 0.55, t)             # the gap between two stitches
+windows = ease(0.35, 0.95, t)                 # from nothing to full size
+chimney = ease(0.55, 0.95, t)</code></pre></details>
+<p>Der Rauch schließt das Bild zu einem Ring: 43 Rauchfäden steigen aus 43 Schornsteinen und vereinen sich zu einem Garnfaden, und dieser läuft hinunter zur letzten Masche auf der Nadel. Am schwierigsten war der Übergang, denn die Striche des Rauchs laufen an ihm entlang und die des Garns quer zum Faden. Darum laufen die Striche am Anfang des Garns in den Rauch weiter und nehmen allmählich seine Richtung an.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/join-cut.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Nur aneinandergesetzt</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/join-combed.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Die Striche laufen in den Rauch weiter</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="scene" class="chapter">
+<div class="opening"><h2>In 3D gebaut</h2><p>Eine Mauer, die man bauen könnte, und ein Haus, das man nicht bauen könnte. Beide sind Blender-Szenen, die als Code geschrieben sind, bis hin zu den Möbeln und zum Licht. Nur die menschlichen Körper sind fertige Modelle; Haltung und Kleidung gibt ihnen der Code.</p></div>
+
+<article id="how-border">
+<div class="condition">
+<h3 lang="en">The Border</h3>
+<p class="formula"><i>P</i>(360°,&nbsp;<i>v</i>,&nbsp;<i>n</i>)&nbsp;= <i>P</i>(0°,&nbsp;−<i>v</i>,&nbsp;−<i>n</i>)</p>
+<a href="../pictures/large/border.jpg"><img src="../pictures/small/border.jpg" width="1200" height="864" loading="lazy" alt="Kupferstich: eine ringförmige Festungsmauer, Wachposten innen und außen, ein Maler zieht eine schwarze Linie daran entlang"></a>
+</div>
+<div class="story">
+<p>Das ist ein Möbiusband, ein Gegenstand, den es wirklich geben kann: ein Ring, der sich mit einer halben Verdrehung schließt, sodass nach einer Runde die Oberkante der Mauer dort ankommt, wo der Fuß war. <i>P</i> ist ein Punkt der Mauer: Die erste Zahl ist der Winkel im Ring, <i>v</i> die Höhe von der Mitte der Mauer aus, <i>n</i> die Tiefe innerhalb der Mauerdicke. Nach einer Runde wechseln <i>v</i> und <i>n</i> das Vorzeichen. Innen- und Außenseite sind also eine einzige Seite, und alle Wachen, innen und außen, stehen auf derselben Seite der Mauer. Die Linie des Malers muss zwei Runden laufen, 138 Meter, um zu ihm zurückzukommen.</p>
+<figure class="play" data-play="wall" style="--shape: 1.42" data-said="Runde {lap} von 2, {metres} m von {all}">
+<div class="stage" data-label="Die Mauer aus The Border als drehbares Modell"><figure style="--shape: 1.408"><img src="../made/border-side.jpg" width="1600" height="1136" loading="lazy" alt="">
+<figcaption>Eine Farbskala über beide Runden der Linie. Links, wo die Mauer sich verdreht, geht die Farbe ohne Grenze von der Außenseite auf die Innenseite über.</figcaption></figure></div>
+<div class="panel" hidden>
+<button type="button" name="go" data-start="Start" data-stop="Stopp"></button>
+<button type="button" name="reset">Zurücksetzen</button>
+<label class="amount"><span>Die Verdrehung erstreckt sich über <span class="turn"></span></span>
+<input type="range" name="turn" min="60" max="300" value="190" step="2" autocomplete="off"></label>
+<output class="says" aria-live="off"></output>
+</div>
+<figcaption hidden>Drehen Sie die Mauer. Die rote Kugel folgt der Linie des Malers. Sie überquert nie eine Kante, und doch ist sie nach einer Runde hinter der Mauer, genau gegenüber ihrem Startpunkt; erst die zweite Runde bringt sie zurück.</figcaption>
+</figure>
+<p>Ein fertiges Bild von Mauerwerk lässt sich auf eine solche Mauer nicht aufkleben. Nach einer Runde kommt die Mauer kopfüber an ihrem Anfang an, das Bild mit ihr, und wo das Bild auf sich selbst träfe, würden die Steinlagen nicht zusammenpassen. Darum zeichnet eine Formel das Mauerwerk. Für jedes Pixel sucht der Code die Stelle auf der Mauer und zählt die Lagen von ihrer Mitte aus, nach oben und nach unten auf dieselbe Weise. So passen die Lagen auch dann zusammen, wenn die Mauer auf dem Kopf steht.</p>
+<details class="code"><summary>Die ganze Form der Mauer im Code</summary><pre><code>R = 11  # metres, the radius of the ring
+
+def twist(a):  # angles in radians, a from 0 to 2 * pi
+    t = np.clip((a - np.pi) / np.radians(95), -1, 1)
+    s = (t + 1) / 2
+    f = np.pi * (s**3 * (10 - 15 * s + 6 * s**2) - 1)
+    return f, 2.1 + np.cos(t * np.pi / 2)**2
+
+def place(a, v, n):
+    f, middle = twist(a)  # the turn of the wall, its height
+    r = R + v * np.sin(f) + n * np.cos(f)
+    z = middle + v * np.cos(f) - n * np.sin(f)
+    return r * np.cos(a), r * np.sin(a), z</code></pre></details>
+<p>Eine Stelle sah zerknittert aus. Die Mauer verdrehte sich auf einem zu kurzen Stück, 104° des Rings. Ein Streifen stand dort genau mit der Kante zum Betrachter, und sein Mauerwerk schob sich zu einer Linie zusammen. Eine Zahl wurde geändert, und die Verdrehung erstreckt sich jetzt über 190°.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/past-short-turn.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Die Verdrehung erstreckt sich über 104°</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/border-long-turn.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Die Verdrehung erstreckt sich über 190°</figcaption></figure>
+</div>
+<p>Warum 190°? Erstreckt sich die Verdrehung über weniger als etwa 110°, steht in ihr ein Teil der Mauer mit der Kante zum Betrachter, wie im linken Bild. Sind es mehr als etwa 210°, kommt die schräge Mauer zwei Wachen zu nahe.</p>
+</div>
+</article>
+
+<article id="how-neighbours">
+<div class="condition">
+<h3 lang="en">The Neighbours Upstairs</h3>
+<p class="formula">(<i>x</i>,&nbsp;<i>y</i>,&nbsp;<i>z</i>)&nbsp;≈ (<i>x</i>&nbsp;+&nbsp;12,&nbsp;<i>y</i>&nbsp;+&nbsp;12,&nbsp;<i>z</i>&nbsp;+&nbsp;12)</p>
+<a href="../pictures/large/neighbours.jpg"><img src="../pictures/small/neighbours.jpg" width="1200" height="1104" loading="lazy" alt="Kupferstich: ein aufgeschnittenes Haus um einen Innenhof; Leute hämmern, trommeln, tanzen und springen Seil, und Nachbarn klopfen mit den Stielen roter Besen an die Decke"></a>
+</div>
+<div class="story">
+<p>Vier Wohnungen liegen rings um einen Innenhof, jede ein Stockwerk höher als die vorige, und die erste liegt wieder über der vierten. Die Kamera hat keine Perspektive und blickt entlang der Diagonale. Eine gleich große Verschiebung in <i>x</i>, <i>y</i> und <i>z</i> kann sie deshalb nicht sehen: Das Zeichen ≈ in der Formel bedeutet, dass beide Punkte auf dieselbe Stelle des Bildes fallen. Das Haus ist so bemessen, dass sein Ende den Anfang um genau eine solche Verschiebung verfehlt: 12 Meter nach oben, das sind vier Stockwerke, und 12 Meter entlang jeder Wand.</p>
+<figure class="walk" style="--shape: 1.429">
+<img src="../made/turn/00.jpg" data-frames="../made/turn/" width="1000" height="700" loading="lazy" alt="Das Haus im Blick einer bewegten Kamera, die erste Wohnung blau am Boden und rot ganz oben">
+<div class="range" hidden><span>wie im Bild</span><input type="range" min="0" max="24" value="0" autocomplete="off" aria-label="Die Position der Kamera"><span>von der Seite</span></div>
+<figcaption><span hidden>Gehen Sie um das Haus herum. </span>Blau: die erste Wohnung am Boden. Rot: dieselbe Wohnung über der vierten. Von der Ausgangsposition aus verdeckt die rote die blaue genau.</figcaption>
+</figure>
+<p>Die Szene wird zweimal gerendert, mit der Wohnung am Boden und mit ihrer Kopie ganz oben. Die Kamera sieht die Verschiebung nicht, also unterscheiden sich die beiden Renderings nur an den zwei Enden der Wohnung. Links würde die Kopie oben die Nachbarn verdecken; rechts verschwände die Wohnung am Boden selbst hinter der nächsten. Deshalb stammt der linke Teil des Bildes aus dem ersten Rendering und der rechte aus dem zweiten.</p>
+<div class="row of-3">
+<figure style="--shape: 1.087"><img src="../made/house-low.jpg" width="1000" height="920" loading="lazy" alt="">
+<figcaption>Von hier stammt der linke Teil</figcaption></figure>
+<figure style="--shape: 1.087"><img src="../made/house-high.jpg" width="1000" height="920" loading="lazy" alt="">
+<figcaption>Von hier der rechte</figcaption></figure>
+<figure style="--shape: 1.087"><img src="../made/house-joined.jpg" width="1400" height="1288" loading="lazy" alt="">
+<figcaption>Zusammengesetzt</figcaption></figure>
+</div>
+<p>Gewöhnliches Licht würde den Übergang verraten, denn die eine Kopie steht zwischen Wänden und die andere im Freien. Darum wird die Helligkeit einer Fläche nur aus ihrem eigenen Grau, ihrer Richtung und den Dingen im Umkreis von 1,4 Metern berechnet. Bei kürzerem Abstand wirken die Zimmer flach, ab etwa drei Metern beginnt der Übergang sichtbar zu werden. Reichte der Schatten so weit wie in Wirklichkeit, liefe eine gerade Kante durch den Hof. Was am Fuß der Wohnung an Unterschied bleibt, wird über zwei Meter hinweg überblendet.</p>
+<p>Die Serie ist schwarz gedruckt. Nur hier verbarg das Schwarz das Entscheidende: Das Klopfen war schwer zu erkennen. Darum hat allein dieses Bild Rot: Rot sind die Besen und alles, was über ihnen Lärm macht.</p>
+<div class="row of-2">
+<figure style="--shape: 1.000"><img src="../made/past-black.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Nur Schwarz</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/neighbours-red.jpg" width="1000" height="1000" loading="lazy" alt="">
+<figcaption>Im Bild</figcaption></figure>
+</div>
+</div>
+</article>
+</section>
+
+<section id="engraver" class="chapter">
+<div class="opening"><h2>Der Kupferstecher</h2><p>Das Programm, das aus einem grauen Rendering einen Kupferstich macht. Es hat The Border und The Neighbours Upstairs gestochen.</p></div>
+
+<div class="condition"><p class="formula"><i>u</i>(<i>x</i>,&nbsp;<i>y</i>,&nbsp;<i>z</i>)&nbsp;∈&nbsp;ℤ</p></div>
+<div class="story">
+<p>Ein gewöhnlicher Bildfilter sieht nur die Helligkeit eines Bildes. Dieses Programm erfährt von Blender auch, was in jedem Pixel liegt: welches Material, wo im Raum, in welche Richtung gewandt. Eine Linie verläuft überall dort, wo <i>u</i>, eine Funktion des Ortes im Raum, eine ganze Zahl ist, und das Licht bestimmt ihre Breite.</p>
+<div class="row of-6">
+<figure style="--shape: 1.000"><img src="../made/pass-tone.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Licht</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-normal.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Richtung</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-look.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Material</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-place.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Höhe</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-lines.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Die Funktion u</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/pass-ink.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Fertiger Stich</figcaption></figure>
+</div>
+<p>Auf einer glatten Wand in The Neighbours Upstairs ist die Funktion die Höhe, geteilt durch den Abstand der Linien (5,2 cm); auf einem Fußboden ist sie eine Strecke entlang des Bodens, ebenso geteilt. Runde Dinge werden von Ebenen geschnitten: die Kleidung der Leute in diesem Bild, außer dem roten Kleid, von waagerechten, fast alles andere von schrägen. Die Linien biegen sich um einen Ärmel oder eine Badewanne, obwohl nichts im Programm deren Form beschreibt. Wo es dunkler ist, kreuzt eine zweite Lage die erste.</p>
+<div class="row of-4">
+<figure style="--shape: 1.000"><img src="../made/ball-tone.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Licht</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-level.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Waagerechte Schnitte</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-slanted.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Schräge Schnitte</figcaption></figure>
+<figure style="--shape: 1.000"><img src="../made/ball-crossed.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Die zweite Lage</figcaption></figure>
+</div>
+<details class="code"><summary>Die Funktion, die alle Schraffuren zeichnet</summary><pre><code>def lines(u, ink, pixels):
+    # lines at whole numbers of u that cover the share `ink`,
+    # paler if they are thinner than a pixel;
+    # pixels: the distance between two lines, in pixels
+    away = np.abs(u - np.round(u))
+    line = np.clip((ink / 2 - away) * pixels + 0.5, 0, 1)
+    return line * np.clip(ink * pixels, 0, 1)</code></pre></details>
+<figure class="play" data-play="ball" style="--shape: 1">
+<div class="stage" data-label="Eine gestochene Kugel; das Licht lässt sich bewegen"><figure style="--shape: 1.000"><img src="../made/ball-crossed.jpg" width="640" height="640" loading="lazy" alt="">
+<figcaption>Eine Kugel, mit dieser Funktion gezeichnet</figcaption></figure></div>
+<div class="panel" hidden>
+<label class="amount"><span>Neigung der Schnitte</span>
+<input type="range" name="tilt" min="0" max="80" value="35" step="1" autocomplete="off"></label>
+<label class="amount"><span>Zahl der Linien</span>
+<input type="range" name="density" min="8" max="36" value="22" step="1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="crossed" autocomplete="off" checked> Zweite Lage</label>
+
+</div>
+<figcaption hidden>Dieselbe Funktion in JavaScript. Ziehen Sie den roten Punkt: Er ist die Stelle, die dem Licht zugewandt ist.</figcaption>
+</figure>
+</div>
+</section>
+
+
+<section id="known" class="chapter">
+<div class="opening"><h2>Die ähnlichsten Arbeiten</h2><div><p>Alle diese Techniken sind bekannt. Ende Dezember 2026 haben wir mit Textsuche, nicht mit Bildsuche, nach früheren Arbeiten gesucht; dies sind die ähnlichsten, die wir gefunden haben.</p></div></div>
+<dl>
+<dt>Bilder, die man auch verkehrt herum aufhängen kann</dt><dd>Eschers <a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/whirlpools">Drehstrudel</a>, 1957: Nach einer halben Drehung ist die Zeichnung dieselbe, nur Rot und Grau tauschen die Plätze. Bei <a href="https://kuniyoshiproject.com/Faces%20That%20Can%20Be%20Inverted.htm">japanischen Umkehrbildern</a> des 19. Jahrhunderts ist das gedrehte Bild ein anderes Gesicht</dd>
+<dt>Ein Bild, das zu seinem Negativ wird</dt><dd>Eschers <a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/repeating-reptiles">schwarze und weiße Reptilien</a>, Zeichnung Nr. 75, 1949. Auf <a href="https://peoplesgdarchive.org/item/19981/exhibition-poster-shigeo-fukuda-at-keio-department-store">Shigeo Fukudas Plakat</a>, 1975, sind die Lücken zwischen schwarzen Männerbeinen weiße Frauenbeine; eine halbe Drehung ergibt dort allerdings nicht das Negativ</dd>
+<dt>Eine Zeichnung an einen berechneten Umriss anpassen</dt><dd><a href="https://grail.cs.washington.edu/wp-content/uploads/2015/08/kaplan_siggraph2000.pdf">Escherization</a>, Kaplan und Salesin, 2000: Ein Programm sucht einen Parkettstein, der einem gegebenen Umriss nahekommt, und verzerrt dann das Bild, bis es hineinpasst. In <a href="https://arxiv.org/abs/2309.14564">Generative Escher Meshes</a>, Aigerman und Groueix, 2023, gibt es vorab keinen Umriss: Stein und Bild entstehen gemeinsam, gelenkt von einem Bildmodell</dd>
+<dt>Ein Muster, das zur Stadt wird</dt><dd>Eschers <a href="https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/metamorphose-ii">Metamorphose II</a>, 1939–1940. In <a href="https://archive.bridgesmathart.org/2008/bridges2008-39.pdf">Metamorphosis in Escher’s Art</a>, 2008, teilt Kaplan Eschers Übergänge in sechs Arten ein; ein Muster, das zur Stadt wird, ist eine davon</dd>
+<dt>Eine Mauer mit nur einer Seite</dt><dd>Eschers <a href="https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/mobius-strip-ii">Möbiusband II</a>, 1963, auf dem Ameisen laufen. Bei Birmingham entsteht ein Denkmal in Form eines Möbiusbands, aus Beton und einer Million Ziegelsteinen; <a href="https://www.rendel-ltd.com/2026/10/21/rendel-supports-a-major-milestone-on-the-eternal-wall-project/">das erste seiner 188 Segmente</a> wurde 2026 gegossen</dd>
+<dt>Ein unmögliches Gebäude, das von einem Standpunkt aus stimmt</dt><dd>Eschers <a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/ascending-and-descending">Treppauf Treppab</a>, 1960, nach der <a href="https://de.wikipedia.org/wiki/Penrose-Treppe">Penrose-Treppe</a>, und <a href="https://www.andrewlipson.com/escher/ascending.html">das LEGO-Modell dazu</a> von Lipson und Shiu, bei dem sich die Treppe nur von einem Punkt aus schließt. <a href="https://www.eng.biu.ac.il/~weberof/Escher/Papers/savransky.pdf">Modeling and Rendering Escher-Like Impossible Scenes</a>, Savransky, Dimerman und Gotsman, 1999: wie man einen solchen Punkt berechnet. Das Spiel Monument Valley, 2014: Sein technischer Leiter <a href="https://www.youtube.com/watch?v=mCCC9hQm6MM">zeigt, wie die unmöglichen Bauten funktionieren</a></dd>
+<dt>Kupferstich aus einer 3D-Szene</dt><dd><a href="https://home.nr.no/~wolfgang/copper/copper.html">Computer Generated Copper Plates</a>, Leister, 1994: Auch hier entstehen die Linien, indem parallele Ebenen die Szene schneiden</dd>
+<dt>Eschers Methoden und KI</dt><dd><a href="https://ledbetterljoshua.github.io/regular-division/">Regular Division</a>, 2026: sechs interaktive Räume, mit Claude programmiert. Im letzten lässt sich eine unmögliche Treppe drehen, bis sie auseinanderfällt</dd>
+<dt>Erst Code, dann ein Bildmodell</dt><dd><a href="https://arxiv.org/abs/2605.30248">GenClaw</a>, 2026: Das Bildmodell rendert meist das ganze Bild nach einer Skizze, die Code erstellt hat. In <a href="https://arxiv.org/abs/2612.17346">Code as Pixels</a>, 2026, korrigiert Code ein fertiges oder halb generiertes Bild, und das Bildmodell zeichnet meist nur die korrigierten Stellen neu</dd>
+</dl>
+</section>
+</main>
+
+<script type="module" src="../made.js"></script>
+</body>
+</html>
